@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ficha - Vibração Andrade</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d0d0d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #222;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      border-bottom: 3px solid #444;
+    }
+    main {
+      display: flex;
+      height: 100vh;
+    }
+    .sidebar {
+      width: 260px;
+      background: #1a1a1a;
+      padding: 20px;
+      overflow-y: auto;
+      border-right: 2px solid #333;
+    }
+    .content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    h2 {
+      border-bottom: 1px solid #444;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      color: #00bcd4;
+    }
+    label {
+      display: block;
+      margin: 8px 0 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 6px;
+      border: none;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #00bcd4;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px 0;
+    }
+    button:hover {
+      background: #0097a7;
+    }
+    .result {
+      background: #111;
+      border: 1px solid #333;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+    }
+    .weapon {
+      border: 1px solid #444;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      background: #1f1f1f;
+    }
+    .logs {
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .stat-control {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .stat-control span {
+      flex: 1;
+    }
+    .stat-control button {
+      flex: 0 0 30px;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>Ficha de Personagem - Vibração Andrade</header>
+  <main>
+    <!-- Sidebar - Atributos -->
+    <div class="sidebar">
+      <h2>Atributos</h2>
+      <label>Força</label><input type="number" id="forca" value="2">
+      <label>Destreza</label><input type="number" id="destreza" value="2">
+      <label>Inteligência</label><input type="number" id="inteligencia" value="2">
+      <label>Carisma</label><input type="number" id="carisma" value="2">
+      <label>Pontaria</label><input type="number" id="pontaria" value="2">
+      <label>Luta</label><input type="number" id="luta" value="2">
+      <label>Pulso</label><input type="number" id="pulso" value="2">
+      
+      <h2>Status</h2>
+      <div class="stat-control">
+        <span>Vida: <span id="vida">20</span></span>
+        <button onclick="alterarVida(-1)">-</button>
+        <button onclick="alterarVida(1)">+</button>
+      </div>
+      <div class="stat-control">
+        <span>DT: <span id="dt">5</span></span>
+        <button onclick="alterarDT(-1)">-</button>
+        <button onclick="alterarDT(1)">+</button>
+      </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="content">
+      <h2>Rolagens</h2>
+      <label>Selecione Atributo</label>
+      <select id="atributoSelect">
+        <option value="forca">Força</option>
+        <option value="destreza">Destreza</option>
+        <option value="inteligencia">Inteligência</option>
+        <option value="carisma">Carisma</option>
+        <option value="pontaria">Pontaria</option>
+        <option value="luta">Luta</option>
+        <option value="pulso">Pulso</option>
+      </select>
+      <button onclick="rolarTeste()">Rolar Teste (d10 + Atributo)</button>
+      <div class="result" id="testeResult"></div>
+
+      <h2>Rolagem Livre</h2>
+      <input type="text" id="dadoLivre" placeholder="Ex: 1d20, 2d6">
+      <button onclick="rolagemLivre()">Rolar</button>
+      <div class="result" id="livreResult"></div>
+
+      <h2>Combate e Armas</h2>
+      <div class="weapon">
+        <h3>Pistola Silenciada</h3>
+        <p>Dano: 1d10 + Pontaria</p>
+        <div class="stat-control">
+          <span>Munição: <span id="municaoPistola">17</span></span>
+          <button onclick="alterarMunicao('municaoPistola',-1)">-</button>
+          <button onclick="alterarMunicao('municaoPistola',1)">+</button>
+        </div>
+        <button onclick="rolarAtaque('1d10','pontaria','Pistola Silenciada')">Atacar</button>
+      </div>
+      <div class="weapon">
+        <h3>Faca Tática</h3>
+        <p>Dano: 1d8 + Luta</p>
+        <button onclick="rolarAtaque('1d8','luta','Faca Tática')">Atacar</button>
+      </div>
+      <div class="weapon">
+        <h3>Soco</h3>
+        <p>Dano: 1d8 + Força</p>
+        <button onclick="rolarAtaque('1d8','forca','Soco')">Atacar</button>
+      </div>
+
+      <h2>Poderes</h2>
+      <div class="weapon">
+        <h3>Explosão de Pulso</h3>
+        <p>Dano: 2d15 (após 2 usos, rolar 1d6 e perder esse valor de Vida)</p>
+        <button onclick="usarPoder('2d15','Explosão de Pulso')">Usar</button>
+      </div>
+      <div class="weapon">
+        <h3>Raio Vibracional</h3>
+        <p>Dano: 2d20 (após 2 usos, rolar 1d6 e perder esse valor de Vida)</p>
+        <button onclick="usarPoder('2d20','Raio Vibracional')">Usar</button>
+      </div>
+
+      <h2>Log de Rolagens (Jogador)</h2>
+      <div class="result logs" id="logJogador"></div>
+
+      <h2>Log de Rolagens (Mestre)</h2>
+      <div class="result logs" id="logMestre"></div>
+    </div>
+  </main>
+
+  <script>
+    function rolarDado(lados) {
+      return Math.floor(Math.random() * lados) + 1;
+    }
+
+    function parseDado(dado) {
+      let [qtd, lados] = dado.toLowerCase().split("d");
+      qtd = parseInt(qtd) || 1;
+      lados = parseInt(lados);
+      let total = 0;
+      let rolls = [];
+      for (let i = 0; i < qtd; i++) {
+        let r = rolarDado(lados);
+        total += r;
+        rolls.push(r);
+      }
+      return { total, rolls };
+    }
+
+    function logar(msg) {
+      document.getElementById("logJogador").innerText += msg + "\n";
+      document.getElementById("logMestre").innerText += msg + "\n";
+    }
+
+    function rolarTeste() {
+      let atributo = document.getElementById("atributoSelect").value;
+      let valor = parseInt(document.getElementById(atributo).value);
+      let r = rolarDado(10);
+      let total = r + valor;
+      let msg = `[Teste] d10(${r}) + ${atributo}(${valor}) = ${total}`;
+      document.getElementById("testeResult").innerText = msg;
+      logar(msg);
+    }
+
+    function rolagemLivre() {
+      let dado = document.getElementById("dadoLivre").value;
+      let r = parseDado(dado);
+      let msg = `[Livre] ${dado} => ${r.rolls.join(", ")} = ${r.total}`;
+      document.getElementById("livreResult").innerText = msg;
+      logar(msg);
+    }
+
+    function rolarAtaque(dado, atributo, nome) {
+      let valor = parseInt(document.getElementById(atributo).value);
+      let r = parseDado(dado);
+      let total = r.total + valor;
+      let msg = `[Ataque ${nome}] ${dado}(${r.rolls.join(",")}) + ${atributo}(${valor}) = ${total}`;
+      logar(msg);
+    }
+
+    let usosPoder = { "Explosão de Pulso": 0, "Raio Vibracional": 0 };
+
+    function usarPoder(dado, nome) {
+      let r = parseDado(dado);
+      let msg = `[Poder ${nome}] ${dado} => ${r.rolls.join(", ")} = ${r.total}`;
+      usosPoder[nome]++;
+      if (usosPoder[nome] % 2 === 0) {
+        let penal = rolarDado(6);
+        alterarVida(-penal);
+        msg += ` | Penalidade: perdeu ${penal} de Vida!`;
+      }
+      logar(msg);
+    }
+
+    function alterarMunicao(id, delta) {
+      let span = document.getElementById(id);
+      let atual = parseInt(span.innerText);
+      atual = Math.max(0, atual + delta);
+      span.innerText = atual;
+    }
+
+    function alterarVida(delta) {
+      let span = document.getElementById("vida");
+      let atual = parseInt(span.innerText);
+      atual = Math.max(0, atual + delta);
+      span.innerText = atual;
+    }
+
+    function alterarDT(delta) {
+      let span = document.getElementById("dt");
+      let atual = parseInt(span.innerText);
+      atual = Math.max(0, atual + delta);
+      span.innerText = atual;
+    }
+  </script>
+</body>
+</html>
